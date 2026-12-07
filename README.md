@@ -1,86 +1,59 @@
 # Foodie – Food Ordering System
 
-A full-stack food ordering web app built as an **Advanced Web Technologies (AWT)** mini project.
-Customers browse the menu, build a cart, apply coupons, place orders and track them. Admins manage the menu and order status.
+A food ordering web app built as an **Advanced Web Technologies (AWT)** mini project.
+It runs **entirely in the browser**: no server, no `npm`, no database to install. Just open it.
+
+## Live demo
+
+**https://harshbhargav49.github.io/Food-Ordering-System/**
+
+(Or download the repo and double-click `index.html`.)
+
+| Role     | Email            | Password |
+|----------|------------------|----------|
+| Customer | demo@food.com    | demo123  |
+| Admin    | admin@food.com   | admin123 |
+
+Admin panel: `admin.html` (also linked in the header after an admin logs in).
 
 ## Features
 
 **Customer**
-- Register / log in (JWT authentication, bcrypt-hashed passwords)
+- Register and log in (passwords stored as SHA-256 hashes)
 - Menu with category chips, live search, veg-only filter and sorting
 - Cart with quantity controls (saved in the browser)
-- Coupon codes (`WELCOME10`, `SAVE15`, `FEAST20`), GST and delivery fee, all calculated on the server
-- Checkout with address, phone validation and Cash / UPI / Card options
-- My Orders page with a progress tracker, cancel (while *Placed*) and *Order again*
-- Responsive design for phone, tablet and desktop
+- Coupon codes `WELCOME10`, `SAVE15`, `FEAST20`, plus GST and delivery fee
+- Checkout with address and phone validation, and Cash / UPI / Card options
+- My Orders with a progress tracker, cancel (while *Placed*) and *Order again*
+- Responsive for phone, tablet and desktop
 
-**Admin** (`/admin.html`)
-- Dashboard with revenue, orders, customers, best sellers and orders by status
+**Admin**
+- Dashboard: revenue, orders, customers, best sellers, orders by status
 - Update order status (Placed → Preparing → Out for delivery → Delivered / Cancelled)
 - Add, edit, hide and delete menu items
 
-## Tech stack
+## Tech
 
-| Layer    | Technology                                   |
-|----------|----------------------------------------------|
-| Front end| HTML5, CSS3, vanilla JavaScript (fetch API)  |
-| Back end | Node.js, Express 5, REST API                 |
-| Database | SQLite (Node's built-in `node:sqlite`)       |
-| Security | JWT, bcryptjs, server-side validation, HTML escaping |
+HTML5, CSS3 and vanilla JavaScript (fetch API, async/await, localStorage, Web Crypto).
 
-## Run locally
-
-Requires **Node.js 22.5 or newer**.
-
-```bash
-git clone <your-repo-url>
-cd FoodOrderingSystem
-npm install
-npm start
-```
-
-Open <http://localhost:3000>. The database (`food.db`) is created and seeded automatically on first run.
-
-### Demo accounts
-
-| Role     | Email            | Password   |
-|----------|------------------|------------|
-| Customer | demo@food.com    | demo123    |
-| Admin    | admin@food.com   | admin123   |
-
-Admin panel: <http://localhost:3000/admin.html>
-
-### Configuration
-
-Copy `.env.example` values into your environment (`PORT`, `JWT_SECRET`). Defaults work for local use; set a strong `JWT_SECRET` if you deploy.
+`js/api.js` is an in-browser "backend": it intercepts the app's `fetch('/api/...')` calls and answers them
+from a database stored in `localStorage`. It has the same routes, validation, pricing and
+role-based access (customer / admin) a real REST API would. This is what lets the project run on GitHub Pages.
 
 ## Project structure
 
 ```
-server.js        Express app and REST API
-db.js            SQLite schema and seed data
-public/
-  index.html     Customer app
-  admin.html     Admin dashboard
-  css/style.css  Styles
-  js/app.js      Customer logic
-  js/admin.js    Admin logic
+index.html     Customer app
+admin.html     Admin dashboard
+css/style.css  Styles
+js/api.js      In-browser backend (routes, validation, localStorage database)
+js/app.js      Customer logic
+js/admin.js    Admin logic
 ```
 
-## API overview
+## Notes
 
-| Method | Endpoint                        | Access   |
-|--------|---------------------------------|----------|
-| POST   | `/api/register`, `/api/login`   | public   |
-| GET    | `/api/menu`, `/api/categories`  | public   |
-| POST   | `/api/quote`                    | public   |
-| POST   | `/api/orders`                   | customer |
-| GET    | `/api/orders/mine`              | customer |
-| POST   | `/api/orders/:id/cancel`        | customer |
-| GET    | `/api/admin/stats`, `/api/admin/orders` | admin |
-| PUT    | `/api/admin/orders/:id/status`  | admin    |
-| GET/POST/PUT/DELETE | `/api/admin/menu`  | admin    |
-
-## Note
-
-This is a college project: payments are simulated (no real transactions).
+- Data is stored **in your own browser**, so orders placed on one device are visible to the admin only on that same browser.
+  To reset everything, clear the site data for the page.
+- Payments are simulated; no real transactions happen.
+- The first version used Node.js, Express and SQLite; it is kept in this repo's git history.
