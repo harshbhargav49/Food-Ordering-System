@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foodie – Order delicious food online</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a href="#" class="logo" data-view="home"><i>F</i> Foodie</a>
+    <nav class="nav-links">
+      <a href="#" data-view="home" class="active">Menu</a>
+      <a href="#" data-view="orders">My Orders</a>
+    </nav>
+    <div class="nav-right">
+      <div id="authArea"></div>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.6 9H8z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME / MENU -->
+  <div id="viewHome">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Fresh. Fast. Free delivery over ₹500</span>
+          <h1>Hungry? Get your <em>favourite food</em> at your door.</h1>
+          <p class="lead">Pizzas, biryani, burgers and more, cooked fresh and delivered hot. Pick a dish, place the order and track it live.</p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary">Order now</a>
+            <button class="btn btn-ghost" id="heroCoupon">Use WELCOME10 for 10% off</button>
+          </div>
+          <div class="hero-stats">
+            <div><b>17+</b><span>Dishes</span></div>
+            <div><b>30 min</b><span>Avg. delivery</span></div>
+            <div><b>4.5★</b><span>Customer rating</span></div>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Plated food" onerror="this.style.background='linear-gradient(135deg,#ffd1b8,#ffb38f)';this.removeAttribute('src')">
+          <div class="hero-badge"><span style="font-size:1.6rem">🛵</span><div>Live order tracking<small>From kitchen to your door</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="perks">
+        <div class="perk"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></div><div><b>Quick delivery</b><span>Hot food in about 30 minutes</span></div></div>
+        <div class="perk"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div><div><b>Coupons and offers</b><span>WELCOME10, SAVE15, FEAST20</span></div></div>
+        <div class="perk"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Safe and secure</b><span>Pay by cash, UPI or card</span></div></div>
+      </div>
+
+      <section class="block" id="menu">
+        <div class="section-head">
+          <div><h2>Our menu</h2><p>Choose from our chef-made favourites</p></div>
+        </div>
+        <div class="toolbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" placeholder="Search pizza, biryani, burger..." autocomplete="off">
+          </div>
+          <select id="sort" class="select">
+            <option value="">Sort: Popular</option>
+            <option value="rating">Top rated</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+          <button class="toggle" id="vegToggle"><span class="veg-dot"></span> Veg only</button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="grid" id="menuGrid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ORDERS -->
+  <div id="viewOrders" class="hidden">
+    <div class="wrap">
+      <section class="block">
+        <div class="section-head"><div><h2>My orders</h2><p>Track and review your past orders</p></div></div>
+        <div id="ordersList"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo"><i>F</i> Foodie</div>Food ordering system, AWT mini project.</div>
+    <div>Built with HTML, CSS, JavaScript, Node.js, Express and SQLite.</div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h2>Your cart</h2><button class="x" id="closeCart">×</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- modal -->
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast-wrap" id="toasts"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foodie Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="logo" style="margin-bottom:6px"><i>F</i> Foodie Admin</div>
+    <p style="color:var(--muted);margin-bottom:20px">Sign in to manage menu and orders.</p>
+    <div id="lErr"></div>
+    <form id="lForm">
+      <div class="field"><label>Email</label><input name="email" type="email" value="admin@food.com" required></div>
+      <div class="field"><label>Password</label><input name="password" type="password" placeholder="Admin password" required></div>
+      <button class="btn btn-primary btn-block">Sign in</button>
+    </form>
+    <div class="demo-box"><b>Demo admin:</b> admin@food.com / admin123</div>
+    <div class="switch"><a href="index.html">← Back to the store</a></div>
+  </div>
+</div>
+
+<div class="admin-shell hidden" id="shell">
+  <aside class="side">
+    <div class="logo"><i>F</i> Foodie</div>
+    <button class="tab active" data-tab="dash">📊 Dashboard</button>
+    <button class="tab" data-tab="orders">🧾 Orders</button>
+    <button class="tab" data-tab="menu">🍽️ Menu items</button>
+    <div class="bottom">
+      <a class="btn btn-ghost btn-sm" href="index.html">View store</a>
+      <button class="btn btn-ghost btn-sm" id="out">Log out</button>
+    </div>
+  </aside>
+  <main class="admin-main" id="main"></main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="modal"><div class="modal-box wide" id="modalBox"></div></div>
+<div class="toast-wrap" id="toasts"></div>
+<script src="js/admin.js"></script>
+</body>
+</html>
