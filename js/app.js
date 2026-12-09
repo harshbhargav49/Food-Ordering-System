@@ -489,6 +489,9 @@ addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', scrol
   renderAuth();
   updateCartUI();
   [state.categories, state.all] = await Promise.all([api('/api/categories'), api('/api/menu')]);
+  // keep photos of dishes already in a saved cart in step with the menu
+  Object.values(state.cart).forEach((c) => { const m = state.all.find((x) => x.id === c.id); if (m) c.image = m.image; });
+  saveCart();
   $('#statDishes').textContent = state.all.length;
   $('#statRating').textContent = (state.all.reduce((s, m) => s + m.rating, 0) / state.all.length).toFixed(1);
   renderPick();

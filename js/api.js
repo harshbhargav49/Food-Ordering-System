@@ -19,23 +19,23 @@
     const cid = (n) => cats.find((c) => c.name === n).id;
     // name, description, price, category, image, veg, rating, popular
     const rows = [
-      ['Margherita Pizza', 'Hand-tossed base, San Marzano tomato sauce, fresh mozzarella and basil.', 299, 'Pizza', 'photo-1513104890138-7c749659a591', 1, 4.6, 1],
-      ['Farmhouse Pizza', 'Loaded with capsicum, onion, mushroom, sweet corn and olives.', 379, 'Pizza', 'photo-1565299624946-b28f40a0ae38', 1, 4.4, 0],
+      ['Margherita Pizza', 'Hand-tossed base, San Marzano tomato sauce, fresh mozzarella and basil.', 299, 'Pizza', 'photo-1574071318508-1cdbab80d002', 1, 4.6, 1],
+      ['Farmhouse Pizza', 'Loaded with capsicum, onion, mushroom, sweet corn and olives.', 379, 'Pizza', 'photo-1552539618-7eec9b4d1796', 1, 4.4, 0],
       ['Pepperoni Feast', 'Double pepperoni, mozzarella and a hint of chilli oil.', 449, 'Pizza', 'photo-1628840042765-356cda07504e', 0, 4.7, 1],
-      ['Classic Cheeseburger', 'Juicy grilled patty, cheddar, lettuce, pickles and house sauce.', 219, 'Burgers', 'photo-1568901346375-23c9450c58cd', 0, 4.5, 1],
-      ['Crispy Veg Burger', 'Crunchy veggie patty with tangy mayo and fresh greens.', 179, 'Burgers', 'photo-1550547660-d9450f859349', 1, 4.2, 0],
-      ['Hyderabadi Chicken Biryani', 'Slow-cooked basmati rice layered with spiced chicken, served with raita.', 329, 'Indian', 'photo-1563379091339-03b21ab4a4f8', 0, 4.8, 1],
-      ['Paneer Butter Masala', 'Soft paneer cubes in a rich, creamy tomato gravy. Pairs with naan.', 289, 'Indian', 'photo-1631452180519-c014fe946bc7', 1, 4.5, 1],
-      ['Masala Dosa', 'Crisp rice crepe filled with spiced potato, sambar and chutneys.', 149, 'Indian', 'photo-1668236543090-82eba5ee5976', 1, 4.4, 0],
-      ['Creamy Alfredo Pasta', 'Penne tossed in a silky parmesan cream sauce with garlic.', 269, 'Pasta & Noodles', 'photo-1621996346565-e3dbc646d9a9', 1, 4.3, 0],
-      ['Hakka Noodles', 'Wok-tossed noodles with crunchy vegetables and soy.', 199, 'Pasta & Noodles', 'photo-1569718212165-3a8278d5f624', 1, 4.1, 0],
-      ['Peri Peri Fries', 'Golden fries dusted with fiery peri peri seasoning.', 129, 'Snacks', 'photo-1573080496219-bb080dd4f877', 1, 4.3, 1],
-      ['Steamed Veg Momos', 'Eight soft dumplings with a spicy red chutney.', 139, 'Snacks', 'photo-1625220194771-7ebdea0b70b9', 1, 4.2, 0],
-      ['Punjabi Samosa (2 pcs)', 'Flaky pastry stuffed with spiced potato and peas.', 59, 'Snacks', 'photo-1601050690597-df0568f70950', 1, 4.4, 0],
-      ['Chocolate Lava Cake', 'Warm cake with a molten dark chocolate centre.', 149, 'Desserts', 'photo-1624353365286-3f8d62daad51', 1, 4.7, 1],
-      ['Vanilla Bean Ice Cream', 'Two scoops of real vanilla bean ice cream.', 99, 'Desserts', 'photo-1563805042-7684c019e1cb', 1, 4.3, 0],
+      ['Classic Cheeseburger', 'Juicy grilled patty, cheddar, lettuce, pickles and house sauce.', 219, 'Burgers', 'photo-1586190848861-99aa4a171e90', 0, 4.5, 1],
+      ['Crispy Veg Burger', 'Crunchy veggie patty with tangy mayo and fresh greens.', 179, 'Burgers', 'photo-1525059696034-4967a8e1dca2', 1, 4.2, 0],
+      ['Hyderabadi Chicken Biryani', 'Slow-cooked basmati rice layered with spiced chicken, served with raita.', 329, 'Indian', 'photo-1589302168068-964664d93dc0', 0, 4.8, 1],
+      ['Paneer Butter Masala', 'Soft paneer cubes in a rich, creamy tomato gravy. Pairs with naan.', 289, 'Indian', 'photo-1708782341807-ed35fc16b4ea', 1, 4.5, 1],
+      ['Masala Dosa', 'Crisp rice crepe filled with spiced potato, sambar and chutneys.', 149, 'Indian', 'photo-1727404496374-21f174663abb', 1, 4.4, 0],
+      ['Creamy Alfredo Pasta', 'Fettuccine tossed in a silky parmesan cream sauce with garlic.', 269, 'Pasta & Noodles', 'photo-1662197480393-2a82030b7b83', 1, 4.3, 0],
+      ['Hakka Noodles', 'Wok-tossed noodles with crunchy vegetables and soy.', 199, 'Pasta & Noodles', 'photo-1565976469791-9cbef1241c1f', 1, 4.1, 0],
+      ['Peri Peri Fries', 'Golden fries dusted with fiery peri peri seasoning.', 129, 'Snacks', 'photo-1630384060421-cb20d0e0649d', 1, 4.3, 1],
+      ['Steamed Veg Momos', 'Eight soft dumplings with a spicy red chutney.', 139, 'Snacks', 'photo-1664138218128-2dcf791a9d27', 1, 4.2, 0],
+      ['Punjabi Samosa (2 pcs)', 'Flaky pastry stuffed with spiced potato and peas.', 59, 'Snacks', 'photo-1732519970445-8f2d6998961f', 1, 4.4, 0],
+      ['Chocolate Lava Cake', 'Warm cake with a molten dark chocolate centre.', 149, 'Desserts', 'photo-1617305855058-336d24456869', 1, 4.7, 1],
+      ['Vanilla Bean Ice Cream', 'Two scoops of real vanilla bean ice cream.', 99, 'Desserts', 'photo-1784042104673-9bef0eabc64a', 1, 4.3, 0],
       ['Cold Coffee', 'Chilled blended coffee topped with whipped cream.', 119, 'Drinks', 'photo-1461023058943-07fcbe16d735', 1, 4.4, 0],
-      ['Fresh Lime Soda', 'Sweet, salted or mixed: fizzy and refreshing.', 69, 'Drinks', 'photo-1621263764928-df1444c5e859', 1, 4.0, 0],
+      ['Fresh Lime Soda', 'Sweet, salted or mixed: fizzy and refreshing.', 69, 'Drinks', 'photo-1575596510825-f748919a2bf7', 1, 4.0, 0],
     ];
     const menu = rows.map((r, i) => ({ id: i + 1, name: r[0], description: r[1], price: r[2], category_id: cid(r[3]), image: U(r[4]), veg: r[5], rating: r[6], popular: r[7], available: 1 }));
     const users = [
@@ -63,11 +63,24 @@
     return { users, categories: cats, menu, coupons, orders, next: { user: 3, menu: menu.length + 1, order: orders.length + 1 } };
   }
 
+  // Earlier versions seeded some dishes with photos that did not match the dish. Swap only those exact photos,
+  // so a photo the owner set in the admin panel is never touched.
+  const OLD_PHOTOS = { '1513104890138-7c749659a591': '1574071318508-1cdbab80d002', '1565299624946-b28f40a0ae38': '1552539618-7eec9b4d1796', '1568901346375-23c9450c58cd': '1586190848861-99aa4a171e90', '1550547660-d9450f859349': '1525059696034-4967a8e1dca2', '1563379091339-03b21ab4a4f8': '1589302168068-964664d93dc0', '1631452180519-c014fe946bc7': '1708782341807-ed35fc16b4ea', '1668236543090-82eba5ee5976': '1727404496374-21f174663abb', '1621996346565-e3dbc646d9a9': '1662197480393-2a82030b7b83', '1569718212165-3a8278d5f624': '1565976469791-9cbef1241c1f', '1573080496219-bb080dd4f877': '1630384060421-cb20d0e0649d', '1625220194771-7ebdea0b70b9': '1664138218128-2dcf791a9d27', '1601050690597-df0568f70950': '1732519970445-8f2d6998961f', '1624353365286-3f8d62daad51': '1617305855058-336d24456869', '1563805042-7684c019e1cb': '1784042104673-9bef0eabc64a', '1621263764928-df1444c5e859': '1575596510825-f748919a2bf7' };
+  function upgradePhotos(d) {
+    let changed = false;
+    (d.menu || []).forEach((m) => {
+      const id = String(m.image || '').match(/photo-([\w-]+)/);
+      if (id && OLD_PHOTOS[id[1]]) { m.image = m.image.replace(id[1], OLD_PHOTOS[id[1]]); changed = true; }
+    });
+    return changed;
+  }
+
   let db = null;
   async function load() {
     if (db) return db;
     try { db = JSON.parse(localStorage.getItem(KEY)); } catch { db = null; }
     if (!db) { db = await seed(); save(); }
+    else if (upgradePhotos(db)) save();
     return db;
   }
   const save = () => localStorage.setItem(KEY, JSON.stringify(db));
